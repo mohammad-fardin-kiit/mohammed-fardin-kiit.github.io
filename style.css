@@ -1,0 +1,108 @@
+/* Global reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: monospace, sans-serif;
+  background: url('https://www.transparenttextures.com/patterns/slate.png') repeat;
+  color: #fff;
+  background-color: #111;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 2rem;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+h1.glitch {
+  font-size: 3rem;
+  position: relative;
+  color: white;
+  letter-spacing: 2px;
+}
+
+/* glitch effect */
+h1.glitch::before,
+h1.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: hidden;
+  color: #fff;
+  clip: rect(0, 900px, 0, 0);
+  animation: glitch 2s infinite linear alternate-reverse;
+}
+
+h1.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 #fff;
+  animation-delay: 0.2s;
+}
+
+h1.glitch::after {
+  left: -2px;
+  text-shadow: 2px 0 #fff;
+  animation-delay: 0.4s;
+}
+
+@keyframes glitch {
+  0% { clip: rect(10px, 9999px, 20px, 0); }
+  25% { clip: rect(50px, 9999px, 60px, 0); }
+  50% { clip: rect(30px, 9999px, 40px, 0); }
+  75% { clip: rect(70px, 9999px, 80px, 0); }
+  100% { clip: rect(20px, 9999px, 30px, 0); }
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #aaa;
+  margin-top: 0.5rem;
+}
+
+/* Sections */
+section {
+  margin: 2rem 0;
+}
+
+h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+  border-bottom: 1px solid #444;
+  padding-bottom: 0.2rem;
+}
+
+ul {
+  list-style-type: square;
+  margin-left: 1.5rem;
+}
+
+a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px dashed #666;
+}
+
+a:hover {
+  color: #bbb;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  color: #666;
+}
